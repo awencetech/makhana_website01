@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const [productsOpen, setProductsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,9 +57,6 @@ export const Navbar = () => {
         <div className="hidden md:flex items-center gap-8 lg:gap-10">
           {[
             { name: "Home", href: "/" },
-            { name: "Products", href: "/products" },
-            { name: "About", href: "/about" },
-            { name: "Contact", href: "/contact" },
           ].map((item) => (
             <Link
               key={item.name}
@@ -69,6 +68,39 @@ export const Navbar = () => {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }
               }}
+            >
+              {item.name}
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-accent-primary to-terracotta transition-all duration-300 group-hover:w-full rounded-full"></span>
+            </Link>
+          ))}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setProductsOpen((open) => !open)}
+              className={`flex items-center gap-1 rounded-lg px-3 py-2 font-semibold transition-all ${
+                pathname === "/products" || pathname === "/onion-exports"
+                  ? "text-terracotta bg-terracotta-soft/20"
+                  : "text-text-primary hover:text-terracotta hover:bg-terracotta-soft/20"
+              }`}
+              aria-expanded={productsOpen}
+            >
+              Products <ChevronDown className={`h-4 w-4 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
+            </button>
+            {productsOpen && (
+              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-background p-2 shadow-xl">
+                <Link href="/products" onClick={() => setProductsOpen(false)} className="block rounded-lg px-4 py-3 text-sm font-semibold text-text-primary hover:bg-terracotta-soft/20">Makhana Products</Link>
+                <Link href="/onion-exports" onClick={() => setProductsOpen(false)} className="block rounded-lg px-4 py-3 text-sm font-semibold text-text-primary hover:bg-terracotta-soft/20">Fresh Onion Exports</Link>
+              </div>
+            )}
+          </div>
+          {[
+            { name: "About", href: "/about" },
+            { name: "Contact", href: "/contact" },
+          ].map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="group text-text-primary hover:text-terracotta transition-all duration-300 font-semibold relative px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg hover:bg-terracotta-soft/20"
             >
               {item.name}
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-accent-primary to-terracotta transition-all duration-300 group-hover:w-full rounded-full"></span>
@@ -100,6 +132,7 @@ export const Navbar = () => {
                 {[
                   { name: "Home", href: "/" },
                   { name: "Products", href: "/products" },
+                  { name: "Fresh Onion Exports", href: "/onion-exports" },
                   { name: "About", href: "/about" },
                   { name: "Contact", href: "/contact" },
                 ].map((item) => (

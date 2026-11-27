@@ -7,6 +7,7 @@ import { QualityJourney } from "@/components/QualityJourney";
 import { WhyChooseVeltrix } from "@/components/WhyChooseVeltrix";
 import { CustomerFeedback } from "@/components/CustomerFeedback";
 import { ContactNewsletter } from "@/components/ContactNewsletter";
+import { OnionExportPromo } from "@/components/OnionExportPromo";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <AboutVeltrix />
       <QualityJourney />
+      <OnionExportPromo />
       <WhyChooseVeltrix />
       <CustomerFeedback />
       <ContactNewsletter />
